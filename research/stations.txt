@@ -1,0 +1,29 @@
+KAN Bet|https://28563.live.streamtheworld.com/KAN_BET.mp3
+KAN Bet (STW redirect)|https://playerservices.streamtheworld.com/api/livestream-redirect/KAN_BET.mp3
+KAN Gimel|https://playerservices.streamtheworld.com/api/livestream-redirect/KAN_GIMMEL.mp3
+KAN 88|https://playerservices.streamtheworld.com/api/livestream-redirect/KAN_88.mp3
+KAN 88 HLS|https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/radio/kan_88/live.livx/playlist.m3u8
+KAN Tarbut|https://playerservices.streamtheworld.com/api/livestream-redirect/KAN_TARBUT.mp3
+KAN Reka HLS|https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/radio/kan_reka/live.livx/playlist.m3u8
+KAN Moreshet|https://playerservices.streamtheworld.com/api/livestream-redirect/KAN_MORESHET.mp3
+KAN Kol HaMusica|https://playerservices.streamtheworld.com/api/livestream-redirect/KAN_KOL_HAMUSICA.mp3
+Galgalatz|https://glzicylv01.bynetcdn.com/glglz_mp3
+Galei Zahal|https://glzwizzlv.bynetcdn.com/glz_mp3
+Eco99|https://eco-live.mediacast.co.il/99fm_aac
+103FM|https://cdn.cybercdn.live/103FM/Live/icecast.audio
+Radios 100FM|https://cdn.cybercdn.live/Radios_100FM/Audio/icecast.audio
+100FM 80s|https://gb25.streamgates.net/radios-audio/10080s/icecast.audio
+Tel Aviv 102FM|https://102.livecdn.biz/102fm_aac
+Kol Chai|https://media2.93fm.co.il/live-new
+Kol Barama|http://kb.cdnwz.net/kol_barama
+Kol Play|https://cdn.cybercdn.live/Kol_Barama/Music/icecast.audio
+Jerusalem 101|https://radio.streamgates.net/stream/101fm
+Radio Haifa|https://1075.livecdn.biz/radiohaifa
+Darom 97|https://cdn.cybercdn.live/Darom_97FM/Live/icecast.audio
+Lev Hamedina 91|https://cdn.cybercdn.live/Lev_Hamedina/Audio/icecast.audio
+Galei Israel 94|https://cdn.cybercdn.live/Galei_Israel/Live/icecast.audio
+Kol Rega|https://cdn.cybercdn.live/Kol_Rega/Live_Audio/icecast.audio
+90FM Emtza|https://cdn.cybercdn.live/Emtza_Haderech/Live_Audio/icecast.audio
+Hakatze kzradio|https://kzradio.mediacast.co.il/kzradio_live/kzradio/icecast.audio
+Radio Nahariya|https://cast.radionahariya.com:8443/main.mp3
+A-Shams|https://cdna.streamgates.net/Ashams/Live/icecast.audio

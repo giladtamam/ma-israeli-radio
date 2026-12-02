@@ -1,0 +1,22 @@
+{
+  "name": "projects/eco-99-production/databases/(default)/documents/streamed_content/program",
+  "fields": {
+    "program_name": {
+      "stringValue": "מוזיקה מעולה כל היום"
+    },
+    "image_url": {
+      "stringValue": "https://eco99fm.maariv.co.il/download/radio/place_holder_01_copy_187.jpg"
+    },
+    "broadcaster_name": {
+      "stringValue": "רוני אבן"
+    },
+    "artist_name": {
+      "stringValue": "טונה"
+    },
+    "song_name": {
+      "stringValue": "מרפקים"
+    }
+  },
+  "createTime": "2019-09-16T20:10:16.906876Z",
+  "updateTime": "2026-12-02T17:49:48.087035Z"
+}
