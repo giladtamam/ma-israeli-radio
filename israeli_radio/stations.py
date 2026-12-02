@@ -67,13 +67,16 @@ class Station:
 # StreamTheWorld streams use the redirect address: a pinned server returned 503 in testing
 _STW = "https://playerservices.streamtheworld.com/api/livestream-redirect/"
 
+# KAN's coloured logos from its live page; its white ones vanish on a light background
+_KAN_MEDIA = "https://www.kan.org.il/media/"
+
 STATIONS: tuple[Station, ...] = (
     Station(
         "kan_bet",
         "KAN Bet",
         "כאן ב",
         f"{_STW}KAN_BET.mp3",
-        logo_url="https://www.kan.org.il/media/wgtfcyp2/%D7%91-%D7%9C%D7%95%D7%92%D7%95-%D7%9C%D7%91%D7%9F-2.svg",
+        logo_url=f"{_KAN_MEDIA}bhjbemen/1_logo_reshet-bet_full-orange.svg",
         aliases=("reshet bet", "רשת ב", "kan b"),
     ),
     Station(
@@ -81,6 +84,7 @@ STATIONS: tuple[Station, ...] = (
         "KAN Gimel",
         "כאן גימל",
         f"{_STW}KAN_GIMMEL.mp3",
+        logo_url=f"{_KAN_MEDIA}3q4jmzdx/live-image-selected-kan-gimel-2026.svg",
         aliases=("reshet gimel", "רשת ג"),
     ),
     Station(
@@ -88,7 +92,7 @@ STATIONS: tuple[Station, ...] = (
         "KAN 88",
         "כאן 88",
         f"{_STW}KAN_88.mp3",
-        logo_url="https://www.kan.org.il/media/44oe24fl/01white-logo-channel-header-kan88-2026.svg",
+        logo_url=f"{_KAN_MEDIA}oxkml202/live-image-selected_kan88-2026.svg",
         aliases=("88fm",),
     ),
     Station(
@@ -96,10 +100,25 @@ STATIONS: tuple[Station, ...] = (
         "KAN Kol HaMusica",
         "כאן קול המוזיקה",
         f"{_STW}KAN_KOL_HAMUSICA.mp3",
+        # קול-המוזיקה-לוגו-צבעוני.svg
+        logo_url=f"{_KAN_MEDIA}3jfpwoag/%D7%A7%D7%95%D7%9C-%D7%94%D7%9E%D7%95%D7%96%D7%99%D7%A7%D7%94"
+        "-%D7%9C%D7%95%D7%92%D7%95-%D7%A6%D7%91%D7%A2%D7%95%D7%A0%D7%99.svg",
         aliases=("classical", "קלאסית"),
     ),
-    Station("kan_tarbut", "KAN Tarbut", "כאן תרבות", f"{_STW}KAN_TARBUT.mp3"),
-    Station("kan_moreshet", "KAN Moreshet", "כאן מורשת", f"{_STW}KAN_MORESHET.mp3"),
+    Station(
+        "kan_tarbut",
+        "KAN Tarbut",
+        "כאן תרבות",
+        f"{_STW}KAN_TARBUT.mp3",
+        logo_url=f"{_KAN_MEDIA}0tddmgxo/live-image-selected_tarbut-2026.svg",
+    ),
+    Station(
+        "kan_moreshet",
+        "KAN Moreshet",
+        "כאן מורשת",
+        f"{_STW}KAN_MORESHET.mp3",
+        logo_url=f"{_KAN_MEDIA}rdzp14hg/live-image-selected_kan-moreshet-new-logo.svg",
+    ),
     Station(
         "galgalatz",
         "Galgalatz",
