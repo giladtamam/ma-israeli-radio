@@ -12,6 +12,7 @@ import re
 from datetime import UTC, datetime, timedelta
 from typing import Any, Final
 from urllib.parse import quote
+from zoneinfo import ZoneInfo
 
 from music_assistant_models.streamdetails import StreamMetadata
 
@@ -27,6 +28,10 @@ FM103_CURRENT_URL: Final = (
 FM100_GUIDE_URL: Final = "https://epg-out-s3-bucket-42.s3-eu-west-1.amazonaws.com/100fm_epg.xml"
 FM102_HEADER_URL: Final = "https://www.102fm.co.il/api/getHeader"
 KOL_BARAMA_AJAX_URL: Final = "https://kol-barama.co.il/wp-admin/admin-ajax.php"
+# Kol Chai Music's live channel (id 1) on its own site; its times are Israel time without a zone
+KOL_CHAI_MUSIC_LIVE_URL: Final = "https://kcm.fm/Home/LiveJ/1"
+KOL_CHAI_MUSIC_STALE: Final = timedelta(minutes=15)
+ISRAEL: Final = ZoneInfo("Asia/Jerusalem")
 # a song the feed lists this soon is announced early; its show is on air already
 GLZ_UPCOMING_GRACE: Final = timedelta(minutes=5)
 # what Imperva (glz.co.il) and Cloudflare challenge pages contain
@@ -210,6 +215,29 @@ def parse_kol_barama(data: Any, station_name: str) -> StreamMetadata | None:
         # the feed sends false for a broadcaster without a picture
         image_url=_text(now.get("broadcaster_images")),
     )
+
+
+def parse_kol_chai_music(data: Any, station_name: str, now: datetime) -> StreamMetadata | None:
+    """
+    Return the song Kol Chai Music's live feed names, unless it is stale.
+
+    The feed gives one line such as "title - artist", in no fixed order, so it is shown whole.
+
+    :param data: The JSON of the LiveJ endpoint.
+    :param station_name: The station's name, shown as the album.
+    :param now: The current time, aware.
+    """
+    item = _dig(data, "item")
+    playing = _text(_dig(item, "playing"))
+    if not playing:
+        return None
+    try:
+        started = datetime.fromisoformat(str(item.get("playing_date"))).replace(tzinfo=ISRAEL)
+    except ValueError:
+        return None
+    if now - started > KOL_CHAI_MUSIC_STALE:
+        return None
+    return StreamMetadata(title=playing, album=station_name)
 
 
 def _dig(data: Any, *keys: str) -> Any:

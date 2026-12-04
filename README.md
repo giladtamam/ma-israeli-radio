@@ -1,16 +1,17 @@
 # Israeli Radio for Music Assistant
 
 A [Music Assistant](https://music-assistant.io) community provider for live Israeli radio:
-KAN, Galgalatz, Galei Zahal, Eco99 and more. Each station has its English and Hebrew name and
-its own logo, and shows the current song or show while it plays.
+KAN, Galgalatz, Galei Zahal, Eco99, regional stations and more: 25 stations, each with its
+English and Hebrew name, most with their own logo, and many with the current song or show.
 
-**Status: alpha.** Not listed in the community catalog yet.
+**Status: alpha.** Listed in the community catalog: in Music Assistant 2.11, turn on the community
+catalog under Settings → Marketplace (⋮ menu) and add **Israeli Radio**.
 
 ## Stations
 
 | Station | Now playing |
 |---|---|
-| KAN Bet, Gimel, 88, Kol HaMusica, Tarbut, Moreshet | station name only (see below) |
+| KAN Bet, Gimel, 88, Kol HaMusica, Tarbut, Moreshet, Reka | station name only (see below) |
 | Galgalatz | song, artist and show (when glz.co.il lets the request through, see below) |
 | Galei Zahal | show and presenter |
 | Eco99FM | song, artist and show |
@@ -19,6 +20,8 @@ its own logo, and shows the current song or show while it plays.
 | Tel Aviv 102FM | show and presenter |
 | Kol Barama | show and presenter |
 | Kol Chai | station name only, for now |
+| Kol Chai Music 102.5 | song |
+| Regional: Radio Jerusalem 101, Radio Haifa 107.5, Radio Tzafon 104.5, Radio Darom 97, Lev HaMedina 91FM, Galei Israel 94, Kol Rega 96, 90FM Emtza HaDerech, Radio Nahariya | station name only |
 
 Search works in English and Hebrew ("גלגלצ", "glglz", "כאן 88").
 

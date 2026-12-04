@@ -4,6 +4,7 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from israeli_radio.now_playing import (
     is_block_page,
@@ -13,6 +14,7 @@ from israeli_radio.now_playing import (
     parse_fm103,
     parse_glz,
     parse_kol_barama,
+    parse_kol_chai_music,
 )
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -205,3 +207,31 @@ def test_a_bot_protection_page_is_recognised() -> None:
     assert is_block_page(page)
     assert not is_block_page(_text("glz_galgalatz.json"))
     assert not is_block_page(_text("fm100_epg.xml"))
+
+
+def test_kol_chai_music_shows_the_song_on_air() -> None:
+    """Kol Chai Music's live feed names the song it plays, as one line."""
+    now = datetime(2026, 12, 4, 14, 27, tzinfo=ZoneInfo("Asia/Jerusalem"))
+
+    metadata = parse_kol_chai_music(_fixture("kol_chai_music_live.json"), "Kol Chai Music", now)
+
+    assert metadata is not None
+    assert metadata.title == "אהבת תורה - קאבר - להקת מזמור שיר"
+    assert metadata.album == "Kol Chai Music"
+
+
+def test_kol_chai_music_shows_nothing_for_a_stale_song() -> None:
+    """A song the feed reported long ago is no longer playing, so nothing is shown."""
+    later = datetime(2026, 12, 4, 15, 0, tzinfo=ZoneInfo("Asia/Jerusalem"))
+
+    assert (
+        parse_kol_chai_music(_fixture("kol_chai_music_live.json"), "Kol Chai Music", later) is None
+    )
+
+
+def test_kol_chai_music_ignores_an_answer_without_a_song() -> None:
+    """A failed or empty answer gives nothing rather than an error."""
+    now = datetime(2026, 12, 4, 14, 27, tzinfo=ZoneInfo("Asia/Jerusalem"))
+
+    assert parse_kol_chai_music({"status": 0}, "Kol Chai Music", now) is None
+    assert parse_kol_chai_music("<html>", "Kol Chai Music", now) is None

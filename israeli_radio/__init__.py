@@ -46,6 +46,7 @@ from .now_playing import (
     FM103_CURRENT_URL,
     GLZ_SCHEDULE_URL,
     KOL_BARAMA_AJAX_URL,
+    KOL_CHAI_MUSIC_LIVE_URL,
     is_block_page,
     parse_eco99,
     parse_fm100,
@@ -53,6 +54,7 @@ from .now_playing import (
     parse_fm103,
     parse_glz,
     parse_kol_barama,
+    parse_kol_chai_music,
 )
 from .stations import STATIONS, STATIONS_BY_ID, NowPlayingSource, Station
 
@@ -80,6 +82,7 @@ NOW_PLAYING_INTERVALS: Final = {
     NowPlayingSource.FM103: 60,
     NowPlayingSource.FM102: 300,
     NowPlayingSource.KOL_BARAMA: 300,
+    NowPlayingSource.KOL_CHAI_MUSIC: 30,
 }
 # players on the same station share one answer for this long before its interval ends
 NOW_PLAYING_CACHE_MARGIN: Final = 5
@@ -253,6 +256,9 @@ class IsraeliRadioProvider(MusicProvider):
                 form = {"action": "get_list_broadcast"}
                 data = await self._get_json(source, KOL_BARAMA_AJAX_URL, form=form)
                 metadata = parse_kol_barama(data, name)
+            case NowPlayingSource.KOL_CHAI_MUSIC:
+                data = await self._get_json(source, KOL_CHAI_MUSIC_LIVE_URL)
+                metadata = parse_kol_chai_music(data, name, now=datetime.now(UTC))
         return metadata
 
     async def _get_json(

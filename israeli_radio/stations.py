@@ -1,7 +1,8 @@
 """
 The Israeli stations this provider offers.
 
-Stream addresses were tested from Israel on 2 December 2026; see
+Stream addresses were tested from Israel on 2 December 2026 (regional stations and KAN Reka
+on 4 December 2026); see
 docs/phase-0-findings.md. Logos are fetched from each station's own site at runtime, never
 copied into this repository.
 """
@@ -27,6 +28,8 @@ class NowPlayingSource(StrEnum):
     FM102 = "fm102"
     # Kol Barama's WordPress broadcast list
     KOL_BARAMA = "kol_barama"
+    # Kol Chai Music's live feed on kcm.fm
+    KOL_CHAI_MUSIC = "kol_chai_music"
 
 
 @dataclass(frozen=True, slots=True)
@@ -113,6 +116,16 @@ STATIONS: tuple[Station, ...] = (
         logo_url=f"{_KAN_MEDIA}0tddmgxo/live-image-selected_tarbut-2026.svg",
     ),
     Station(
+        "kan_reka",
+        "KAN Reka",
+        "כאן רקע",
+        f"{_STW}KAN_REKA.mp3",
+        # רדיו-רקע-לוגו-צבעוני.svg
+        logo_url=f"{_KAN_MEDIA}iysle1vv/%D7%A8%D7%93%D7%99%D7%95-%D7%A8%D7%A7%D7%A2"
+        "-%D7%9C%D7%95%D7%92%D7%95-%D7%A6%D7%91%D7%A2%D7%95%D7%A0%D7%99.svg",
+        aliases=("reka", "רשת רקע", "immigrants"),
+    ),
+    Station(
         "kan_moreshet",
         "KAN Moreshet",
         "כאן מורשת",
@@ -193,6 +206,94 @@ STATIONS: tuple[Station, ...] = (
         aac=True,
         logo_url="https://kol-barama.co.il/wp-content/themes/qs-starter/images/favicon/apple-touch-icon-180x180.png",
         now_playing=NowPlayingSource.KOL_BARAMA,
+    ),
+    Station(
+        "kol_chai_music",
+        "Kol Chai Music 102.5",
+        "קול חי מיוזיק 102.5",
+        "https://live.kcm.fm/livemusic",
+        aac=True,
+        logo_url="https://kcm.fm/static/images/apple-touch-icon.png",
+        now_playing=NowPlayingSource.KOL_CHAI_MUSIC,
+        aliases=("102.5", "kcm", "kol hai music", "קול חי מוזיק"),
+    ),
+    # regional stations, tested from Israel on 4 December 2026; those without a logo have no
+    # official site that answered
+    Station(
+        "jerusalem_101",
+        "Radio Jerusalem 101",
+        "רדיו ירושלים 101",
+        "https://radio.streamgates.net/stream/101fm",
+        aac=True,
+        aliases=("101fm", "radio jerusalem"),
+    ),
+    Station(
+        "radio_haifa",
+        "Radio Haifa 107.5",
+        "רדיו חיפה 107.5",
+        "https://1075.livecdn.biz/radiohaifa",
+        aac=True,
+        logo_url="https://1075.fm/logo.png",
+        aliases=("107.5", "haifa"),
+    ),
+    Station(
+        "radio_tzafon",
+        "Radio Tzafon 104.5",
+        "רדיו צפון 104.5",
+        # the stream the station's own player plays
+        "https://cdn.cybercdn.live/Tzafon_NonStop/Live_Audio/icecast.audio",
+        aac=True,
+        logo_url="https://1045fm.maariv.co.il/images/104_logo_txt.png",
+        aliases=("104.5", "104.5fm", "tzafon"),
+    ),
+    Station(
+        "radio_darom",
+        "Radio Darom 97",
+        "רדיו דרום 97",
+        "https://cdn.cybercdn.live/Darom_97FM/Live/icecast.audio",
+        logo_url="https://www.radiodarom.co.il/static/images/webclip.png",
+        aliases=("97fm", "95.8", "darom"),
+    ),
+    Station(
+        "lev_hamedina",
+        "Lev HaMedina 91FM",
+        "לב המדינה 91",
+        "https://cdn.cybercdn.live/Lev_Hamedina/Audio/icecast.audio",
+        logo_url="https://www.91fm.co.il/wp-content/themes/91fm/img/radio.png",
+        aliases=("91fm", "radio 91", "רדיו 91"),
+    ),
+    Station(
+        "galei_israel",
+        "Galei Israel 94",
+        "גלי ישראל 94",
+        "https://cdn.cybercdn.live/Galei_Israel/Live/icecast.audio",
+        aliases=("94fm", "galey israel"),
+    ),
+    Station(
+        "kol_rega",
+        "Kol Rega 96",
+        "קול רגע 96",
+        "https://cdn.cybercdn.live/Kol_Rega/Live_Audio/icecast.audio",
+        aliases=("96fm", "kol rega"),
+    ),
+    Station(
+        "emtza_haderech",
+        "90FM Emtza HaDerech",
+        "90FM אמצע הדרך",
+        "https://cdn.cybercdn.live/Emtza_Haderech/Live_Audio/icecast.audio",
+        aac=True,
+        logo_url="https://90fm.co.il/wp-content/uploads/2025/05/logo02-300x300.png",
+        aliases=("90fm", "radio 90", "רדיו 90"),
+    ),
+    Station(
+        "radio_nahariya",
+        "Radio Nahariya",
+        "רדיו נהריה",
+        "https://cast.radionahariya.com:8443/main.mp3",
+        # an AAC stream, whatever its address says
+        aac=True,
+        logo_url="https://radionahariya.com/assets/icons/apple-touch-icon.png",
+        aliases=("nahariya", "наария", "нагария"),
     ),
 )
 
